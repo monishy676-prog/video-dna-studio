@@ -1,49 +1,59 @@
 # Set up video-dna
 
-Edit your own videos with Claude: cut pauses, grade, Hinglish captions, sound effects, one command.
-
 ## What you need
-- A **Windows 10/11** PC. Mac and Linux are not supported yet (the captions use Windows fonts).
-- **Claude Code** (the Code tab in the Claude desktop app, or the terminal). This needs a paid Claude plan.
+- **Windows 10/11, macOS or Linux** on a 64-bit Intel/AMD PC or a Mac. Not supported: Chromebooks, phones, Windows-on-ARM and Linux-on-ARM.
 - About **4 GB free disk space** and internet for the first run.
-- **No connectors, no MCP servers, no API keys.** Everything runs on your own PC and your videos are not uploaded by the editor.
-  (Claude itself sees the transcript and a few still frames while it checks the edit.)
+- An AI tool that can run commands on your computer (**Claude Code, Codex, Gemini CLI, Cursor** and the like), or none: it also runs by itself.
+  A chat website alone cannot run it.
+- **No connectors, no MCP servers, no API keys** for the editor.
 
-## Easiest way: let Claude do it
-Open Claude Code and paste this:
+## Easiest way: let your AI do it
+Paste this into your AI tool:
 
-> Set up the video-dna editor on this Windows PC. Install anything missing from this list with winget: Git (Git.Git),
-> Python 3.12 (Python.Python.3.12), FFmpeg (Gyan.FFmpeg). Then clone
-> https://github.com/monishy676-prog/video-dna-studio into a video-dna folder in my user folder, run `install.ps1` from it with
-> `powershell -ExecutionPolicy Bypass -File install.ps1`, and tell me when to restart you.
+> Clone https://github.com/monishy676-prog/video-dna-studio into a video-dna folder in my home folder, read its AGENTS.md,
+> and set it up on this computer. Ask me before installing anything.
 
-Approve the steps when Claude asks.
+## Or by hand
 
-## Or do it by hand (PowerShell)
+**Windows (PowerShell)**
 ```powershell
 winget install Git.Git Python.Python.3.12 Gyan.FFmpeg
 ```
-Close PowerShell, open it again, then:
+Open a new PowerShell, then:
 ```powershell
 git clone https://github.com/monishy676-prog/video-dna-studio "$HOME\video-dna"
 ```
 ```powershell
 cd "$HOME\video-dna"; powershell -ExecutionPolicy Bypass -File install.ps1
 ```
-Restart Claude Code.
+
+**macOS** (needs [Homebrew](https://brew.sh))
+```bash
+brew install git python@3.12 ffmpeg
+git clone https://github.com/monishy676-prog/video-dna-studio ~/video-dna
+cd ~/video-dna && bash install.sh
+```
+
+**Linux (Ubuntu/Debian)**
+```bash
+sudo apt install git ffmpeg python3 python3-venv fonts-liberation
+git clone https://github.com/monishy676-prog/video-dna-studio ~/video-dna
+cd ~/video-dna && bash install.sh
+```
+If your Linux ships Python 3.13 or newer, install Python 3.12 first.
 
 ## Use it
-Put a clip in the `inbox` folder of `video-dna`, then type in Claude Code:
+Put a clip in the `inbox` folder, then:
 
-- `/edit-depth clip.mov Which city is|next?` : words behind your head, hook title on top (part after `|` is in script).
-- `/edit-metallic clip.mov Dubai,Paris` : dark look with metallic captions, the listed places get highlighted.
-
-Claude shows you the transcript if words are unclear, renders into `renders`, and sends you a preview. Nothing is posted anywhere.
+| Tool | What to type |
+|---|---|
+| Claude Code | `/edit-depth clip.mov Which city is\|next?` or `/edit-metallic clip.mov Dubai,Paris` |
+| Codex | open the `video-dna` folder and say "edit inbox/clip.mov in the depth style, title: ..." (or `/prompts:edit-depth`) |
+| Any other AI | open the `video-dna` folder and say the same |
+| No AI | `.venv/bin/python skill/scripts/run.py --type depth --in inbox/clip.mov --out renders/clip.mp4 --title "Which city is\|next?"` (Windows: `.venv\Scripts\python.exe`) |
 
 ## Good to know
-- The first edit downloads the speech model (about 1.5 GB), once. A 40 second clip takes about 10-15 minutes on a laptop without a graphics card.
+- The first edit downloads the speech model (about 1.5 GB), once. A 40 second clip takes about 10-15 minutes without a graphics card.
+- On Mac and Linux the fonts differ a little from Windows. If your FFmpeg has no stabiliser (vidstab), that step is skipped.
 - **Filming:** talk to the camera, chest up, with a little room left and right of your head.
-- Installed for you by `install.ps1`: the Python libraries (OpenCV, faster-whisper, MediaPipe, Pillow, NumPy), the skill and the two commands.
-  The music beat and sound effects are made by the code itself.
-- Update later: `git pull`, then run `install.ps1` again.
-- Stuck? Paste the error into Claude.
+- Update later: `git pull`, then run the installer again.

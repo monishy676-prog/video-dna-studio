@@ -11,19 +11,19 @@ FS = 1.0
 pr = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height,r_frame_rate",
                      "-of", "csv=p=0", video], capture_output=True, text=True).stdout.strip().split(",")
 W, H = int(pr[0]), int(pr[1]); VERT = H > W; n_, d_ = map(int, pr[2].split("/")); FPS = n_ / d_
-FD = "C:/Windows/Fonts/"
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import common
 import os
 ROYAL = os.environ.get("VD_STYLE") == "royal"      # royal type: serif (Palatino) captions in gold + champagne
 if ROYAL:
-    F_SMALL = ImageFont.truetype(FD + "palai.ttf", int(60 * FS))
-    F_KEY = ImageFont.truetype(FD + "palab.ttf", int(96 * FS))
-    F_HUGE = ImageFont.truetype(FD + "palab.ttf", int(120 * FS))
+    F_SMALL = common.font("palai.ttf", int(60 * FS))
+    F_KEY = common.font("palab.ttf", int(96 * FS))
+    F_HUGE = common.font("palab.ttf", int(120 * FS))
 else:
-    F_SMALL = ImageFont.truetype(FD + "segoeui.ttf", int(56 * FS))
-    F_KEY = ImageFont.truetype(FD + "segoeuib.ttf", int(92 * FS))
-    F_HUGE = ImageFont.truetype(FD + "segoeuib.ttf", int(118 * FS))
-F_LBL = ImageFont.truetype(FD + "segoeuib.ttf", 40)
-F_LBL2 = ImageFont.truetype(FD + "segoeuil.ttf", 27)
+    F_SMALL = common.font("segoeui.ttf", int(56 * FS))
+    F_KEY = common.font("segoeuib.ttf", int(92 * FS))
+    F_HUGE = common.font("segoeuib.ttf", int(118 * FS))
+F_LBL = common.font("segoeuib.ttf", 40)
+F_LBL2 = common.font("segoeuil.ttf", 27)
 
 STOPS = {  # vertical metal gradients: (position, colour)
     "silver_s": [(0, (255, 255, 255)), (.5, (238, 242, 247)), (.58, (200, 208, 220)), (1, (255, 255, 255))],

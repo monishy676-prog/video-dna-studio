@@ -13,8 +13,8 @@ W, H, rate = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0",
                              "-of", "csv=p=0", video], capture_output=True, text=True).stdout.strip().split(",")[:3]
 W, H = int(W), int(H); n, d = map(int, rate.split("/")); FPS = n / d
 VERT = H > W; U = min(W, H) / 1080.0
-FD = "C:/Windows/Fonts/"
-FONT = ImageFont.truetype(FD + "segoeuib.ttf", int(56 * U))
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import common
+FONT = common.font("segoeuib.ttf", int(56 * U))
 M, SPACE = int(40 * U), int(34 * U)                      # side margin, wide word spacing as in the reference
 face = json.load(open(facef)); ft = np.array([f["t"] for f in face]); cuts = json.load(open(cutsf))
 ZOOM = 1.10
@@ -96,7 +96,7 @@ for i, g in enumerate(groups):
 
 def title_sprite():
     a, _, b = title.partition("|")
-    f1 = ImageFont.truetype(FD + "segoeuib.ttf", int(64 * U)); f2 = ImageFont.truetype(FD + "Gabriola.ttf", int(100 * U))
+    f1 = common.font("segoeuib.ttf", int(64 * U)); f2 = common.font("Gabriola.ttf", int(100 * U))
     gap = int(16 * U) if b else 0; w1 = f1.getlength(a); w2 = f2.getlength(b) if b else 0; p = int(28 * U)
     im = Image.new("RGBA", (int(w1 + w2 + gap + 2 * p), int(150 * U)), (0, 0, 0, 0)); dr = ImageDraw.Draw(im)
     dr.rectangle([0, int(30 * U), im.width, int(122 * U)], fill=(240, 178, 58, 255))

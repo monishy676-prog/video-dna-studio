@@ -13,9 +13,9 @@ pr = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_
                      "-of", "csv=p=0", video], capture_output=True, text=True).stdout.strip().split(",")
 W, H = int(pr[0]), int(pr[1]); n_, d_ = map(int, pr[2].split("/")); FPS = n_ / d_
 U = min(W, H) / 1080.0
-FD = "C:/Windows/Fonts/"
-F_REG = ImageFont.truetype(FD + "segoeui.ttf", int(54 * U)); F_BOLD = ImageFont.truetype(FD + "segoeuib.ttf", int(62 * U))
-F_ARC = ImageFont.truetype(FD + "segoeui.ttf", int(60 * U)); F_NOTE = ImageFont.truetype(FD + "segoeui.ttf", int(44 * U))
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import common
+F_REG = common.font("segoeui.ttf", int(54 * U)); F_BOLD = common.font("segoeuib.ttf", int(62 * U))
+F_ARC = common.font("segoeui.ttf", int(60 * U)); F_NOTE = common.font("segoeui.ttf", int(44 * U))
 WHITE, LIME = (255, 255, 255), (232, 255, 64)
 
 face = json.load(open(facef)); ft = np.array([f["t"] for f in face])

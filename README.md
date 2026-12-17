@@ -4,7 +4,15 @@
 
 **Drop in a raw phone clip. Type one command. Get an edited Reel.**
 
-Built by **Monish** ([@lifewithmonish](https://instagram.com/lifewithmonish)) with Claude Code.
+Built by **Monish** ([@lifewithmonish](https://instagram.com/lifewithmonish)).
+
+## Before and after
+![Before and after: the raw clip on the left, the edited one on the right](docs/before-after.gif)
+
+[Watch it with sound](docs/before-after.mp4)
+
+## Works with
+Claude Code, Codex, Gemini CLI, Cursor or any AI tool that can run commands, and also with no AI at all. Windows, macOS and Linux.
 
 ## What you get
 - Dead air cut out, shaky footage steadied
