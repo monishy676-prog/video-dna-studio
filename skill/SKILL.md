@@ -19,11 +19,11 @@ description: Edit raw talking-head, vlog or travel clips (landscape or vertical)
 - `royal`: rich, bold, vintage. `vlog`: natural, bright everyday grade.
 
 ## Options
-`--places "A,B"` (highlight words; permanent list in `places.txt`), `--strength k`, `--typing-sound`, `--mode auto|moving|static`, `--no-stabilize`.
+`--lang english` for English speech (default is Hinglish), `--places "A,B"` (highlight words; permanent list in `places.txt`), `--strength k`, `--typing-sound`, `--mode auto|moving|static`, `--no-stabilize`.
 
 ## Rules
 - Never change orientation unless asked. Cut pauses over 0.6 s down to about 0.5 s.
 - Keep captions off the face. Sound effects are felt, not heard.
 
 ## Limits
-Windows only. Captions are tuned for Hinglish. Face detection on vertical clips misses some frames.
+Windows only. Captions work in English (`--lang english`) and Hinglish. Face detection on vertical clips misses some frames.

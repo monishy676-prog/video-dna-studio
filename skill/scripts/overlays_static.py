@@ -25,7 +25,7 @@ def face_at(a, b):
 
 PLACES = {"STUTTGART", "ROME", "MILAN", "GERMANY", "AUSTRIA", "SWITZERLAND", "ITALY", "PARIS", "LONDON", "DUBAI"}
 import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import common; PLACES |= common.extra_places(os.environ.get("VD_PLACES", ""))
-STOP = set("HAIN HO HAI KE KA KI MEIN SE KO PE AUR YE WOH TO BHI NAHI MAIN MAI HUM AND THE A TRIP ABHI LIKE THEN YEH US UN IS IN ON OF".split())
+STOP = set("THIS THAT WITH FROM HAVE WILL YOUR THEY THEM WHAT WHEN WERE BEEN JUST VERY ALSO THERE HERE ABOUT WOULD COULD SHOULD GOING HAIN HO HAI KE KA KI MEIN SE KO PE AUR YE WOH TO BHI NAHI MAIN MAI HUM AND THE A TRIP ABHI LIKE THEN YEH US UN IS IN ON OF".split())
 raw = [(w["w"], w["s"], w["e"]) for s in json.load(open(tr, encoding="utf-8")) for w in s["words"]]
 words = [(re.sub(r"[^\w'’-]", "", t), s, e, t.strip().endswith("?")) for t, s, e in raw if re.sub(r"[^\w'’-]", "", t)]
 words = common.clean_words(words)

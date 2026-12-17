@@ -67,7 +67,7 @@ def face_at(a, b):
     return [float(np.median([f[k] for f in sel])) for k in "xywh"]
 PLACES = {"STUTTGART", "ROME", "MILAN", "GERMANY", "AUSTRIA", "SWITZERLAND", "ITALY", "AIRPORT", "TRAM"}
 import common; PLACES |= common.extra_places(os.environ.get("VD_PLACES", ""))   # extra place words per video, e.g. VD_PLACES=Dubai,Paris
-STOP = set("HAIN HO HAI KE KA KI MEIN SE KO PE AUR YE WOH TO BHI NAHI MAIN MAI HUM AND THE A TRIP ABHI".split())
+STOP = set("THIS THAT WITH FROM HAVE WILL YOUR THEY THEM WHAT WHEN WERE BEEN JUST VERY ALSO THERE HERE ABOUT WOULD COULD SHOULD GOING HAIN HO HAI KE KA KI MEIN SE KO PE AUR YE WOH TO BHI NAHI MAIN MAI HUM AND THE A TRIP ABHI".split())
 CITIES = {"STUTTGART": ("Stuttgart", "Germany"), "ROME": ("Rome", "Italy"), "MILAN": ("Milan", "Italy"), "PARIS": ("Paris", "France"),
           "ZURICH": ("Zurich", "Switzerland"), "VIENNA": ("Vienna", "Austria"), "MUNICH": ("Munich", "Germany"), "BERLIN": ("Berlin", "Germany")}
 words = [(re.sub(r"[^\w'’-]", "", w["w"]), w["s"], w["e"]) for s in json.load(open(tr, encoding="utf-8")) for w in s["words"]]

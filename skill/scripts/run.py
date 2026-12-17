@@ -10,7 +10,7 @@ PY = sys.executable
 ap = argparse.ArgumentParser()
 ap.add_argument("--type", required=True, choices=["vlog", "royal", "power", "depth"]); ap.add_argument("--in", dest="src", required=True); ap.add_argument("--out", required=True)
 ap.add_argument("--work"); ap.add_argument("--corrections"); ap.add_argument("--places", default=""); ap.add_argument("--mode", default="auto", choices=["auto", "moving", "static"])
-ap.add_argument("--strength", default=None); ap.add_argument("--typing-sound", action="store_true"); ap.add_argument("--title", default=""); ap.add_argument("--music", default="beat", choices=["beat"]); ap.add_argument("--no-stabilize", action="store_true"); ap.add_argument("--stop-after", choices=["transcript"])
+ap.add_argument("--strength", default=None); ap.add_argument("--typing-sound", action="store_true"); ap.add_argument("--title", default=""); ap.add_argument("--lang", default="hinglish", choices=["hinglish", "english"], help="spoken language, used for the captions"); ap.add_argument("--music", default="beat", choices=["beat"]); ap.add_argument("--no-stabilize", action="store_true"); ap.add_argument("--stop-after", choices=["transcript"])
 a = ap.parse_args()
 out = Path(a.out).resolve(); work = Path(a.work).resolve() if a.work else out.parent / (out.stem + "_work"); work.mkdir(parents=True, exist_ok=True)
 W = lambda n: str(work / n)
@@ -21,7 +21,7 @@ def fresh(path, *deps):                       # skip a step whose output already
     return Path(path).exists() and all(Path(path).stat().st_mtime >= Path(d).stat().st_mtime for d in deps if Path(d).exists())
 
 if not fresh(W("cut.mp4"), a.src): run("cut_pauses.py", a.src, W("cut.mp4"))
-if not fresh(W("tr.json"), W("cut.mp4")): run("transcribe.py", W("cut.mp4"), W("tr.json"))
+if not fresh(W("tr.json"), W("cut.mp4")): run("transcribe.py", W("cut.mp4"), W("tr.json"), env={"VD_LANG": a.lang})
 if a.stop_after == "transcript":
     print("\nTRANSCRIPT (fix misheard words in a corrections file):")
     for i, s in enumerate(json.load(open(W("tr.json"), encoding="utf-8"))): print(f"  {i}: {s['text']}")

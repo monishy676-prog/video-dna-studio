@@ -53,6 +53,7 @@ Put a clip in the `inbox` folder, then:
 | No AI | `.venv/bin/python skill/scripts/run.py --type depth --in inbox/clip.mov --out renders/clip.mp4 --title "Which city is\|next?"` (Windows: `.venv\Scripts\python.exe`) |
 
 ## Good to know
+- Speaking English? Add `--lang english`, or just tell your AI the video is in English.
 - The first edit downloads the speech model (about 1.5 GB), once. A 40 second clip takes about 10-15 minutes without a graphics card.
 - On Mac and Linux the fonts differ a little from Windows. If your FFmpeg has no stabiliser (vidstab), that step is skipped.
 - **Filming:** talk to the camera, chest up, with a little room left and right of your head.
