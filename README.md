@@ -16,7 +16,7 @@
 
 ### 1 command · 4 looks · 0 API keys
 
-[**Showcase**](#-showcase) · [**Install**](#-quick-start) · [**Looks**](#-four-looks) · [**How it works**](#-how-it-works) · [**FAQ**](#-faq) · [**Follow Monish**](https://instagram.com/lifewithmonish)
+[**Showcase**](#-showcase) · [**Install**](#-quick-start) · [**Looks**](#-four-looks) · [**How it works**](#-how-it-works) · [**FAQ**](#-faq) · [**Follow Monish**](https://instagram.com/lifewithmonish) · [**LinkedIn**](https://www.linkedin.com/in/monish-yadav/)
 
 </div>
 
@@ -149,7 +149,7 @@ Ideas, bug reports and pull requests are welcome. [Open an issue](../../issues).
 
 <div align="center">
 
-### Made by Monish · [@lifewithmonish](https://instagram.com/lifewithmonish)
+### Made by Monish · [@lifewithmonish](https://instagram.com/lifewithmonish) · [LinkedIn](https://www.linkedin.com/in/monish-yadav/)
 
 **Made something with it? Tag me. Liked it? ⭐ Star the repo and send it to a creator friend.**
 
