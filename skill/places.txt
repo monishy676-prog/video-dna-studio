@@ -1,0 +1,15 @@
+# One place word per line. These get the big caption, the snap zoom and the sound hit.
+# Add yours here once and every video uses them (or pass --places "Dubai,Paris" for one video).
+Rome
+Milan
+Paris
+London
+Dubai
+Zurich
+Vienna
+Munich
+Berlin
+Germany
+Austria
+Switzerland
+Italy

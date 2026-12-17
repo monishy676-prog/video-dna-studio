@@ -1,0 +1,10 @@
+inbox/
+archive/
+renders/
+*.mp4
+*.mov
+*.wav
+.venv/
+skill/REPO_PATH.txt
+test-run/
+__pycache__/
